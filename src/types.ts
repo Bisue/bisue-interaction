@@ -1,4 +1,4 @@
-export type RouteId = 'portal' | 'nebula' | 'odyssey' | 'gravity';
+export type RouteId = 'portal' | 'nebula' | 'odyssey' | 'gravity' | 'coaster';
 
 export interface ExperimentMeta {
   id: RouteId;
@@ -61,6 +61,18 @@ export const EXPERIMENTS: ExperimentMeta[] = [
     accent: 'from-amber-200 via-rose-400 to-violet-400',
     accentHex: '#fb7185',
     secondaryHex: '#fef08a',
+  },
+  {
+    id: 'coaster',
+    code: '04',
+    label: 'COASTER',
+    title: 'ALPINE HYPER COASTER',
+    korTitle: '리얼리스틱 3D 롤러코스터',
+    subtitle: '산악 호수와 숲을 배경으로 80도 급강하, 360도 수직 루프, 배럴롤 레일을 스크롤로 질주',
+    techBadge: 'REALISTIC SKY & WATER • 360° LOOP',
+    accent: 'from-amber-200 via-sky-300 to-emerald-300',
+    accentHex: '#38bdf8',
+    secondaryHex: '#f59e0b',
   },
 ];
 

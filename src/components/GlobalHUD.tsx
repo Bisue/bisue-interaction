@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Volume2, VolumeX, Maximize2, Minimize2, Sparkles, Compass, Orbit, Atom } from 'lucide-react';
+import { Volume2, VolumeX, Maximize2, Minimize2, Sparkles, Compass, Orbit, Atom, Gauge } from 'lucide-react';
 import { CursorState, EXPERIMENTS, RouteId } from '../types';
 import { soundEngine } from '../utils/sound';
 
@@ -15,6 +15,7 @@ const ROUTE_ICONS: Record<RouteId, React.ReactNode> = {
   nebula: <Sparkles className="h-3.5 w-3.5" />,
   odyssey: <Orbit className="h-3.5 w-3.5" />,
   gravity: <Atom className="h-3.5 w-3.5" />,
+  coaster: <Gauge className="h-3.5 w-3.5" />,
 };
 
 export const GlobalHUD: React.FC<GlobalHUDProps> = ({
@@ -63,7 +64,7 @@ export const GlobalHUD: React.FC<GlobalHUDProps> = ({
             style={{ backgroundColor: currentExp.accentHex }}
           />
         </span>
-        <span className="font-display text-sm font-extrabold tracking-[0.22em] text-white">
+        <span className="whitespace-nowrap font-display text-sm font-extrabold tracking-[0.2em] text-white">
           BISUE <span className="text-white/40">//</span> LAB
         </span>
         <span className="hidden border-l border-white/10 pl-3 font-mono text-[10px] tracking-widest text-cyan-300/80 lg:inline-block">

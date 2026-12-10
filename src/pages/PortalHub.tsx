@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { ArrowUpRight, Sparkles, Orbit, Atom, MousePointerClick } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Orbit, Atom, Gauge, MousePointerClick } from 'lucide-react';
 import { CursorState, EXPERIMENTS, RouteId } from '../types';
 import { createLuxuryPostStack } from '../utils/studioEnv';
 import { soundEngine } from '../utils/sound';
@@ -244,12 +244,13 @@ export const PortalHub: React.FC<PortalHubProps> = ({ onNavigate, setCursorState
     const dustPoints = new THREE.Points(dustGeo, dustMat);
     scene.add(dustPoints);
 
-    // Palette targets per hovered card (0 = default, 1 = nebula, 2 = odyssey, 3 = gravity)
+    // Palette targets per hovered card (0 = default, 1 = nebula, 2 = odyssey, 3 = gravity, 4 = coaster)
     const palettes = [
       ['#4cf2ff', '#9d5cff', '#f43f8e'],
       ['#38bdf8', '#4cf2ff', '#818cf8'],
       ['#c084fc', '#f43f8e', '#4cf2ff'],
       ['#fb7185', '#fef08a', '#a855f7'],
+      ['#34d399', '#38bdf8', '#818cf8'],
     ].map((arr) => arr.map((hex) => new THREE.Color(hex)));
 
     const mouseTarget = new THREE.Vector2(0, 0);
@@ -355,6 +356,7 @@ export const PortalHub: React.FC<PortalHubProps> = ({ onNavigate, setCursorState
     <Sparkles key="s" className="h-5 w-5 text-cyan-300" />,
     <Orbit key="o" className="h-5 w-5 text-fuchsia-300" />,
     <Atom key="a" className="h-5 w-5 text-rose-300" />,
+    <Gauge key="g" className="h-5 w-5 text-emerald-300" />,
   ];
 
   const handleCardTilt = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -393,7 +395,7 @@ export const PortalHub: React.FC<PortalHubProps> = ({ onNavigate, setCursorState
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_#4cf2ff]" />
             <span className="font-mono text-[10px] font-medium tracking-[0.26em] text-cyan-200/90">
-              EXPERIMENTAL WEBGL SHOWCASE // 03 WORLDS
+              EXPERIMENTAL WEBGL SHOWCASE // 04 WORLDS
             </span>
           </div>
 
@@ -411,12 +413,12 @@ export const PortalHub: React.FC<PortalHubProps> = ({ onNavigate, setCursorState
 
           <div className="mt-3 hidden items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-white/45 sm:inline-flex">
             <MousePointerClick className="h-3.5 w-3.5 text-cyan-300/75" />
-            <span>배경을 클릭·홀드하면 코어 에너지가 증폭됩니다 • 키보드 [1] [2] [3] 즉시 워프</span>
+            <span>배경을 클릭·홀드하면 코어 에너지가 증폭됩니다 • 키보드 [1]~[4] 즉시 워프</span>
           </div>
         </div>
 
-        {/* 3 Interactive Dimension Portal Cards */}
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-3.5 md:grid-cols-3 md:gap-5">
+        {/* 4 Interactive Dimension Portal Cards */}
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 md:gap-4">
           {showcaseCards.map((exp, idx) => (
             <button
               key={exp.id}

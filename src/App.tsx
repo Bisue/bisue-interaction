@@ -5,12 +5,13 @@ import { PortalHub } from './pages/PortalHub';
 import { NebulaUniverse } from './pages/NebulaUniverse';
 import { OdysseyTour } from './pages/OdysseyTour';
 import { GravityPlayground } from './pages/GravityPlayground';
+import { CoasterRide } from './pages/CoasterRide';
 import { CursorState, EXPERIMENTS, RouteId } from './types';
 import { soundEngine } from './utils/sound';
 
 function parseHashRoute(): RouteId {
   const raw = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-  if (raw === 'nebula' || raw === 'odyssey' || raw === 'gravity') {
+  if (raw === 'nebula' || raw === 'odyssey' || raw === 'gravity' || raw === 'coaster') {
     return raw;
   }
   return 'portal';
@@ -58,13 +59,14 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Global keyboard shortcuts: 0/Esc -> Portal, 1 -> Nebula, 2 -> Odyssey, 3 -> Gravity
+  // Global keyboard shortcuts: 0/Esc -> Portal, 1 -> Nebula, 2 -> Odyssey, 3 -> Gravity, 4 -> Coaster
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === '0' || e.key === 'Escape') navigateTo('portal');
       else if (e.key === '1') navigateTo('nebula');
       else if (e.key === '2') navigateTo('odyssey');
       else if (e.key === '3') navigateTo('gravity');
+      else if (e.key === '4') navigateTo('coaster');
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -117,6 +119,7 @@ export const App: React.FC = () => {
         {route === 'nebula' && <NebulaUniverse setCursorState={setCursorState} />}
         {route === 'odyssey' && <OdysseyTour setCursorState={setCursorState} />}
         {route === 'gravity' && <GravityPlayground setCursorState={setCursorState} />}
+        {route === 'coaster' && <CoasterRide setCursorState={setCursorState} />}
       </main>
 
       {/* Dimensional Iridescent Warp Transition Overlay */}
