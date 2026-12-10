@@ -416,7 +416,6 @@ export const OdysseyTour: React.FC<OdysseyTourProps> = ({ setCursorState }) => {
     let touchLastY = 0;
 
     const onWheel = (e: WheelEvent) => {
-      if (document.querySelector('[role="dialog"]')) return;
       e.preventDefault();
       if (autoCruiseRef.current) setAutoCruise(false);
       scrollTargetRef.current = THREE.MathUtils.clamp(
@@ -446,7 +445,6 @@ export const OdysseyTour: React.FC<OdysseyTourProps> = ({ setCursorState }) => {
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (document.querySelector('[role="dialog"]')) return;
       if (e.key === 'ArrowDown' || e.key === 'PageDown') {
         scrollTargetRef.current = THREE.MathUtils.clamp(scrollTargetRef.current + 0.045, 0.005, 0.985);
       } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {

@@ -558,7 +558,6 @@ export const GravityPlayground: React.FC<GravityPlaygroundProps> = ({ setCursorS
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      if (document.querySelector('[role="dialog"]')) return;
       if ((e.target as HTMLElement)?.closest('button, nav, header')) return;
 
       ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -598,7 +597,6 @@ export const GravityPlayground: React.FC<GravityPlaygroundProps> = ({ setCursorS
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (document.querySelector('[role="dialog"]')) return;
       if (e.code === 'Space') {
         e.preventDefault();
         megaExplode();
