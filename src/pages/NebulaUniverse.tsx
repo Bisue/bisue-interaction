@@ -583,7 +583,8 @@ export const NebulaUniverse: React.FC<NebulaUniverseProps> = ({ setCursorState }
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      // Ignore clicks on UI buttons
+      // Ignore clicks on UI buttons or open guide modal
+      if (document.querySelector('[role="dialog"]')) return;
       if ((e.target as HTMLElement)?.closest('button, nav, header')) return;
       isPointerDown = true;
       pointerDownTime = performance.now();
@@ -601,6 +602,7 @@ export const NebulaUniverse: React.FC<NebulaUniverseProps> = ({ setCursorState }
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"]')) return;
       if (['q', 'w', 'e', 'r', 't'].includes(e.key.toLowerCase())) {
         const map: Record<string, FormationId> = { q: 0, w: 1, e: 2, r: 3, t: 4 };
         const id = map[e.key.toLowerCase()];

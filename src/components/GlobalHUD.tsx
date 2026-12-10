@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Volume2, VolumeX, Maximize2, Minimize2, Sparkles, Compass, Orbit, Atom } from 'lucide-react';
+import { Volume2, VolumeX, Maximize2, Minimize2, Sparkles, Compass, Orbit, Atom, CircleHelp } from 'lucide-react';
 import { CursorState, EXPERIMENTS, RouteId } from '../types';
 import { soundEngine } from '../utils/sound';
 
 interface GlobalHUDProps {
   activeRoute: RouteId;
   onNavigate: (route: RouteId) => void;
+  onOpenGuide: () => void;
   fps: number;
   setCursorState: React.Dispatch<React.SetStateAction<CursorState>>;
 }
@@ -20,6 +21,7 @@ const ROUTE_ICONS: Record<RouteId, React.ReactNode> = {
 export const GlobalHUD: React.FC<GlobalHUDProps> = ({
   activeRoute,
   onNavigate,
+  onOpenGuide,
   fps,
   setCursorState,
 }) => {
@@ -112,8 +114,25 @@ export const GlobalHUD: React.FC<GlobalHUDProps> = ({
         })}
       </nav>
 
-      {/* Right Audio Synth & Fullscreen Controls */}
+      {/* Right Guide, Audio Synth & Fullscreen Controls */}
       <div className="pointer-events-auto flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playHover();
+            onOpenGuide();
+          }}
+          onMouseEnter={() => {
+            setCursorState({ label: 'GUIDE', active: true, accent: '#38bdf8' });
+          }}
+          onMouseLeave={() => setCursorState({ label: '', active: false })}
+          className="flex h-9 items-center gap-1.5 rounded-full glass-pill px-3 font-mono text-[11px] tracking-wider text-white/70 transition hover:border-white/25 hover:text-white"
+          aria-label="현재 페이지 조작 가이드 열기"
+        >
+          <CircleHelp className="h-3.5 w-3.5 text-cyan-300/85" />
+          <span className="hidden lg:inline">GUIDE</span>
+        </button>
+
         <button
           type="button"
           onClick={handleToggleSound}

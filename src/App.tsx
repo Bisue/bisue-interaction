@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CustomCursor } from './components/CustomCursor';
 import { GlobalHUD } from './components/GlobalHUD';
+import { PageGuideModal } from './components/PageGuideModal';
 import { PortalHub } from './pages/PortalHub';
 import { NebulaUniverse } from './pages/NebulaUniverse';
 import { OdysseyTour } from './pages/OdysseyTour';
@@ -16,6 +17,8 @@ function parseHashRoute(): RouteId {
   return 'portal';
 }
 
+const AUTO_GUIDE_STORAGE_KEY = 'bisue_lab_disable_auto_guide';
+
 export const App: React.FC = () => {
   const [route, setRoute] = useState<RouteId>(() => parseHashRoute());
   const [warpTarget, setWarpTarget] = useState<RouteId | null>(null);
@@ -25,7 +28,40 @@ export const App: React.FC = () => {
     active: false,
   });
 
+  const [autoShowDisabled, setAutoShowDisabled] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(AUTO_GUIDE_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const visitedPagesRef = useRef<Set<RouteId>>(new Set());
+  const [guideOpen, setGuideOpen] = useState<boolean>(false);
+
   const transitioningRef = useRef(false);
+
+  // Show guide modal automatically on first entry to each page (unless disabled)
+  useEffect(() => {
+    if (!visitedPagesRef.current.has(route)) {
+      visitedPagesRef.current.add(route);
+      if (!autoShowDisabled) {
+        setGuideOpen(true);
+      }
+    }
+  }, [route, autoShowDisabled]);
+
+  const handleToggleAutoShow = useCallback((disable: boolean) => {
+    setAutoShowDisabled(disable);
+    try {
+      if (disable) {
+        window.localStorage.setItem(AUTO_GUIDE_STORAGE_KEY, '1');
+      } else {
+        window.localStorage.removeItem(AUTO_GUIDE_STORAGE_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   const navigateTo = useCallback(
     (next: RouteId) => {
@@ -36,6 +72,7 @@ export const App: React.FC = () => {
       setCursorState({ label: '', active: false });
 
       window.setTimeout(() => {
+        setGuideOpen(false);
         window.location.hash = next === 'portal' ? '#/' : `#/${next}`;
         setRoute(next);
       }, 340);
@@ -58,17 +95,32 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Global keyboard shortcuts: 0/Esc -> Portal, 1 -> Nebula, 2 -> Odyssey, 3 -> Gravity
+  // Global keyboard shortcuts: Esc closes modal first (else Portal), 0 -> Portal, 1 -> Nebula, 2 -> Odyssey, 3 -> Gravity
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === '0' || e.key === 'Escape') navigateTo('portal');
-      else if (e.key === '1') navigateTo('nebula');
-      else if (e.key === '2') navigateTo('odyssey');
-      else if (e.key === '3') navigateTo('gravity');
+      if (e.key === 'Escape') {
+        if (guideOpen) {
+          setGuideOpen(false);
+          return;
+        }
+        navigateTo('portal');
+      } else if (e.key === 'Enter' && guideOpen) {
+        setGuideOpen(false);
+      } else if (e.key === '0') {
+        navigateTo('portal');
+      } else if (e.key === '1') {
+        navigateTo('nebula');
+      } else if (e.key === '2') {
+        navigateTo('odyssey');
+      } else if (e.key === '3') {
+        navigateTo('gravity');
+      } else if (e.key === '?') {
+        setGuideOpen((prev) => !prev);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [navigateTo]);
+  }, [navigateTo, guideOpen]);
 
   // Live FPS telemetry monitor
   useEffect(() => {
@@ -105,7 +157,18 @@ export const App: React.FC = () => {
       <GlobalHUD
         activeRoute={route}
         onNavigate={navigateTo}
+        onOpenGuide={() => setGuideOpen(true)}
         fps={fps}
+        setCursorState={setCursorState}
+      />
+
+      {/* Per-Page First-Entry Interactive Guide Modal */}
+      <PageGuideModal
+        route={route}
+        isOpen={guideOpen}
+        autoShowDisabled={autoShowDisabled}
+        onClose={() => setGuideOpen(false)}
+        onToggleAutoShow={handleToggleAutoShow}
         setCursorState={setCursorState}
       />
 
