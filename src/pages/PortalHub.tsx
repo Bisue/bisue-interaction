@@ -101,14 +101,14 @@ const LIQUID_FRAGMENT_SHADER = /* glsl */ `
     vec3 iri = iridescence(band);
 
     vec3 baseDark = vec3(0.025, 0.03, 0.065);
-    vec3 accentGrad = mix(uColorA, uColorB, clamp(vDisplacement * 1.8 + 0.5, 0.0, 1.0));
-    accentGrad = mix(accentGrad, uColorC, fresnel);
+    vec3 accentGrad = mix(uColorA, uColorB, clamp(vDisplacement * 1.5 + 0.5, 0.0, 1.0));
+    accentGrad = mix(accentGrad, uColorC, fresnel * 0.7);
 
     vec3 col = baseDark;
-    col += accentGrad * (0.34 + vDisplacement * 0.7);
-    col = mix(col, iri * 1.15, fresnel * 0.78);
-    col += uColorA * spec1 * 1.35 + uColorC * spec2 * 0.85;
-    col += accentGrad * uSurge * 0.35;
+    col += accentGrad * (0.22 + vDisplacement * 0.42);
+    col = mix(col, iri * 0.72, fresnel * 0.48);
+    col += uColorA * spec1 * 0.35 + uColorC * spec2 * 0.22;
+    col += accentGrad * uSurge * 0.18;
 
     gl_FragColor = vec4(col, 0.96);
   }
@@ -147,14 +147,14 @@ export const PortalHub: React.FC<PortalHubProps> = ({ onNavigate, setCursorState
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 0.98;
     container.appendChild(renderer.domElement);
 
     const post = createLuxuryPostStack(renderer, scene, camera, {
-      bloomStrength: 0.78,
-      bloomRadius: 0.62,
-      bloomThreshold: 0.22,
-      aberration: 0.0022,
+      bloomStrength: 0.32,
+      bloomRadius: 0.48,
+      bloomThreshold: 0.62,
+      aberration: 0.0014,
     });
 
     // Central Iridescent Liquid Core
@@ -234,10 +234,10 @@ export const PortalHub: React.FC<PortalHubProps> = ({ onNavigate, setCursorState
     dustGeo.setAttribute('color', new THREE.BufferAttribute(dustCol, 3));
 
     const dustMat = new THREE.PointsMaterial({
-      size: 0.045,
+      size: 0.034,
       vertexColors: true,
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.34,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -443,7 +443,7 @@ export const PortalHub: React.FC<PortalHubProps> = ({ onNavigate, setCursorState
               <div
                 className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                 style={{
-                  background: `radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), ${exp.accentHex}24, transparent 65%)`,
+                  background: `radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), ${exp.accentHex}12, transparent 65%)`,
                 }}
               />
 

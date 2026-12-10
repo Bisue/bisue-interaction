@@ -57,13 +57,9 @@ export const GlobalHUD: React.FC<GlobalHUDProps> = ({
         className="pointer-events-auto group flex items-center gap-3 rounded-full glass-pill px-3.5 py-2 transition hover:border-cyan-400/40"
         aria-label="BISUE LAB 메인 포털로 이동"
       >
-        <span className="relative flex h-3 w-3 items-center justify-center">
+        <span className="relative flex h-2.5 w-2.5 items-center justify-center">
           <span
-            className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60"
-            style={{ backgroundColor: currentExp.accentHex }}
-          />
-          <span
-            className="relative inline-flex h-2 w-2 rounded-full"
+            className="relative inline-flex h-2 w-2 rounded-full opacity-90"
             style={{ backgroundColor: currentExp.accentHex }}
           />
         </span>
@@ -94,7 +90,7 @@ export const GlobalHUD: React.FC<GlobalHUDProps> = ({
               onMouseLeave={() => setCursorState({ label: '', active: false })}
               className={`relative flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] font-medium tracking-wider transition-all duration-300 sm:px-4 ${
                 isActive
-                  ? 'bg-white/14 text-white shadow-[0_0_20px_rgba(76,242,255,0.22)]'
+                  ? 'bg-white/12 text-white'
                   : 'text-white/55 hover:bg-white/5 hover:text-white/90'
               }`}
             >

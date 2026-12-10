@@ -120,17 +120,17 @@ export const OdysseyTour: React.FC<OdysseyTourProps> = ({ setCursorState }) => {
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 0.98;
     container.appendChild(renderer.domElement);
 
     const envTex = createLuxuryStudioEnv(renderer);
     scene.environment = envTex;
 
     const post = createLuxuryPostStack(renderer, scene, camera, {
-      bloomStrength: 0.88,
-      bloomRadius: 0.55,
-      bloomThreshold: 0.22,
-      aberration: 0.0022,
+      bloomStrength: 0.32,
+      bloomRadius: 0.46,
+      bloomThreshold: 0.62,
+      aberration: 0.0016,
     });
 
     const disposables: Array<{ dispose: () => void }> = [envTex];
@@ -165,7 +165,7 @@ export const OdysseyTour: React.FC<OdysseyTourProps> = ({ setCursorState }) => {
     disposables.push(railGeo, railMat);
 
     // Moving Camera Point Light
-    const headLight = new THREE.PointLight('#7ef6ff', 14, 38, 1.5);
+    const headLight = new THREE.PointLight('#7ef6ff', 7, 34, 1.6);
     scene.add(headLight);
 
     // Subtle Infinite Cyber Horizon Grid
@@ -176,21 +176,21 @@ export const OdysseyTour: React.FC<OdysseyTourProps> = ({ setCursorState }) => {
 
     // Shared luxury materials
     const obsidianChromeMat = new THREE.MeshStandardMaterial({
-      color: '#0c1020',
-      metalness: 0.96,
-      roughness: 0.12,
-      envMapIntensity: 2.0,
+      color: '#0e1324',
+      metalness: 0.85,
+      roughness: 0.28,
+      envMapIntensity: 1.05,
     });
     const iridescentGlassMat = new THREE.MeshPhysicalMaterial({
-      color: '#ffffff',
-      metalness: 0.1,
-      roughness: 0.06,
-      transmission: 0.88,
-      thickness: 1.2,
-      ior: 1.52,
-      iridescence: 1.0,
-      iridescenceIOR: 1.8,
-      envMapIntensity: 2.4,
+      color: '#e2e8f0',
+      metalness: 0.08,
+      roughness: 0.16,
+      transmission: 0.82,
+      thickness: 1.0,
+      ior: 1.46,
+      iridescence: 0.65,
+      iridescenceIOR: 1.55,
+      envMapIntensity: 1.1,
       transparent: true,
     });
     const neonCyanMat = new THREE.MeshBasicMaterial({ color: '#4cf2ff' });
@@ -274,11 +274,11 @@ export const OdysseyTour: React.FC<OdysseyTourProps> = ({ setCursorState }) => {
 
     const sunGeo = new THREE.IcosahedronGeometry(2.6, 3);
     const sunMat = new THREE.MeshStandardMaterial({
-      color: '#ff2e93',
-      emissive: new THREE.Color('#f43f8e'),
-      emissiveIntensity: 1.8,
+      color: '#e11d74',
+      emissive: new THREE.Color('#be185d'),
+      emissiveIntensity: 0.85,
       metalness: 0.4,
-      roughness: 0.2,
+      roughness: 0.35,
       wireframe: false,
     });
     const sunWireMat = new THREE.MeshBasicMaterial({
@@ -398,10 +398,10 @@ export const OdysseyTour: React.FC<OdysseyTourProps> = ({ setCursorState }) => {
     }
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
     const starMat = new THREE.PointsMaterial({
-      color: '#cbd5e1',
-      size: 0.11,
+      color: '#94a3b8',
+      size: 0.085,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.38,
       blending: THREE.AdditiveBlending,
     });
     const starField = new THREE.Points(starGeo, starMat);
@@ -705,7 +705,7 @@ export const OdysseyTour: React.FC<OdysseyTourProps> = ({ setCursorState }) => {
       {/* Bottom Flight Controls Bar */}
       <div className="pointer-events-auto fixed bottom-4 right-5 z-30 flex items-center gap-2 sm:bottom-8 sm:right-8">
         <div className="hidden items-center gap-1.5 rounded-full glass-pill px-3 py-1.5 font-mono text-[10px] tracking-widest text-white/55 md:flex">
-          <ChevronsDown className="h-3.5 w-3.5 animate-bounce text-cyan-300" />
+          <ChevronsDown className="h-3.5 w-3.5 text-cyan-300/80" />
           <span>SCROLL TO FLY</span>
         </div>
 

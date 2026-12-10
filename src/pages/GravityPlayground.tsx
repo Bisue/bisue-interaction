@@ -155,26 +155,26 @@ export const GravityPlayground: React.FC<GravityPlaygroundProps> = ({ setCursorS
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.22;
+    renderer.toneMappingExposure = 0.96;
     container.appendChild(renderer.domElement);
 
     const envTex = createLuxuryStudioEnv(renderer);
     scene.environment = envTex;
 
     const post = createLuxuryPostStack(renderer, scene, camera, {
-      bloomStrength: 0.48,
-      bloomRadius: 0.45,
-      bloomThreshold: 0.65,
-      aberration: 0.0018,
+      bloomStrength: 0.24,
+      bloomRadius: 0.4,
+      bloomThreshold: 0.78,
+      aberration: 0.0012,
     });
 
     const disposables: Array<{ dispose: () => void }> = [envTex];
 
-    const keyLight = new THREE.DirectionalLight('#ffffff', 2.2);
+    const keyLight = new THREE.DirectionalLight('#f8fafc', 1.25);
     keyLight.position.set(7, 14, 10);
-    const cyanRim = new THREE.PointLight('#4cf2ff', 16, 32);
+    const cyanRim = new THREE.PointLight('#4cf2ff', 6.5, 30);
     cyanRim.position.set(-9, 5, 4);
-    const roseRim = new THREE.PointLight('#f43f8e', 16, 32);
+    const roseRim = new THREE.PointLight('#f43f8e', 6.5, 30);
     roseRim.position.set(9, 3, -3);
     scene.add(keyLight, cyanRim, roseRim);
 
@@ -237,53 +237,54 @@ export const GravityPlayground: React.FC<GravityPlaygroundProps> = ({ setCursorS
       shockRingMat
     );
 
-    // 3. LUXURY MATERIALS PALETTE
+    // 3. LUXURY SATIN & SOFT-GLASS MATERIALS PALETTE
     const mirrorChromeMat = new THREE.MeshStandardMaterial({
-      color: '#f1f5f9',
-      metalness: 1.0,
-      roughness: 0.05,
-      envMapIntensity: 2.3,
+      color: '#cbd5e1',
+      metalness: 0.86,
+      roughness: 0.24,
+      envMapIntensity: 1.05,
     });
     const refractiveGlassMat = new THREE.MeshPhysicalMaterial({
-      color: '#ffffff',
-      metalness: 0.05,
-      roughness: 0.05,
-      transmission: 0.94,
-      thickness: 1.6,
-      ior: 1.52,
-      iridescence: 1.0,
-      iridescenceIOR: 1.85,
-      envMapIntensity: 2.2,
+      color: '#e2e8f0',
+      metalness: 0.04,
+      roughness: 0.16,
+      transmission: 0.88,
+      thickness: 1.4,
+      ior: 1.45,
+      iridescence: 0.55,
+      iridescenceIOR: 1.5,
+      envMapIntensity: 1.0,
     });
     const holoVioletMat = new THREE.MeshPhysicalMaterial({
-      color: '#9d5cff',
-      metalness: 0.85,
-      roughness: 0.14,
-      iridescence: 0.9,
-      clearcoat: 1.0,
-      envMapIntensity: 2.0,
+      color: '#8b5cf6',
+      metalness: 0.72,
+      roughness: 0.26,
+      iridescence: 0.45,
+      clearcoat: 0.45,
+      clearcoatRoughness: 0.25,
+      envMapIntensity: 1.05,
     });
     const hyperRoseMat = new THREE.MeshStandardMaterial({
-      color: '#f43f8e',
-      emissive: new THREE.Color('#881337'),
-      emissiveIntensity: 0.45,
-      metalness: 0.72,
-      roughness: 0.18,
-      envMapIntensity: 1.8,
+      color: '#e11d74',
+      emissive: new THREE.Color('#4c0519'),
+      emissiveIntensity: 0.25,
+      metalness: 0.62,
+      roughness: 0.28,
+      envMapIntensity: 1.0,
     });
     const cyberCyanMat = new THREE.MeshStandardMaterial({
-      color: '#38bdf8',
-      emissive: new THREE.Color('#0369a1'),
-      emissiveIntensity: 0.5,
-      metalness: 0.78,
-      roughness: 0.15,
-      envMapIntensity: 1.9,
+      color: '#0ea5e9',
+      emissive: new THREE.Color('#082f49'),
+      emissiveIntensity: 0.28,
+      metalness: 0.65,
+      roughness: 0.26,
+      envMapIntensity: 1.05,
     });
     const obsidianMat = new THREE.MeshStandardMaterial({
-      color: '#0f172a',
-      metalness: 0.92,
-      roughness: 0.12,
-      envMapIntensity: 1.9,
+      color: '#111827',
+      metalness: 0.82,
+      roughness: 0.26,
+      envMapIntensity: 1.05,
     });
     const materialsList = [
       mirrorChromeMat,

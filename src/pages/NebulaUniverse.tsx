@@ -198,8 +198,8 @@ const PARTICLE_VERTEX_SHADER = /* glsl */ `
     vEnergy = clamp(energy, 0.0, 1.6);
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-    float pSize = (16.0 * aScale + vEnergy * 14.0) * uPixelRatio;
-    gl_PointSize = clamp(pSize / max(-mvPosition.z, 0.5), 1.2, 26.0);
+    float pSize = (13.0 * aScale + vEnergy * 9.0) * uPixelRatio;
+    gl_PointSize = clamp(pSize / max(-mvPosition.z, 0.5), 1.0, 20.0);
     gl_Position = projectionMatrix * mvPosition;
   }
 `;
@@ -221,10 +221,10 @@ const PARTICLE_FRAGMENT_SHADER = /* glsl */ `
     float hotCenter = pow(max(0.0, 1.0 - d * 2.1), 3.0);
 
     vec3 baseCol = mix(uColorA, uColorB, vSeed);
-    baseCol = mix(baseCol, uColorC, clamp(vEnergy * 0.75, 0.0, 1.0));
-    baseCol += vec3(1.0) * hotCenter * (0.42 + vEnergy * 0.55);
+    baseCol = mix(baseCol, uColorC, clamp(vEnergy * 0.65, 0.0, 1.0));
+    baseCol += vec3(1.0) * hotCenter * (0.16 + vEnergy * 0.22);
 
-    float alpha = core * (0.68 + min(vEnergy, 1.0) * 0.32);
+    float alpha = core * (0.44 + min(vEnergy, 1.0) * 0.24);
     gl_FragColor = vec4(baseCol, alpha);
   }
 `;
@@ -420,10 +420,10 @@ export const NebulaUniverse: React.FC<NebulaUniverseProps> = ({ setCursorState }
     container.appendChild(renderer.domElement);
 
     const post = createLuxuryPostStack(renderer, scene, camera, {
-      bloomStrength: 0.95,
-      bloomRadius: 0.58,
-      bloomThreshold: 0.16,
-      aberration: 0.0024,
+      bloomStrength: 0.36,
+      bloomRadius: 0.45,
+      bloomThreshold: 0.55,
+      aberration: 0.0016,
     });
 
     // 1. Background Domain-Warped Fluid Shader Quad
@@ -686,9 +686,9 @@ export const NebulaUniverse: React.FC<NebulaUniverseProps> = ({ setCursorState }
       camera.position.y = THREE.MathUtils.lerp(camera.position.y, 0.5 + ndc.y * 0.75, 0.04);
       camera.lookAt(0, 0, 0);
 
-      post.bloomPass.strength = 0.92 + particleUniforms.uHoldCharge.value * 0.65 + particleUniforms.uShockStrength.value * 0.5;
+      post.bloomPass.strength = 0.35 + particleUniforms.uHoldCharge.value * 0.22 + particleUniforms.uShockStrength.value * 0.2;
       post.lensPass.uniforms.uAberration.value =
-        0.0022 + particleUniforms.uHoldCharge.value * 0.005 + particleUniforms.uShockStrength.value * 0.004;
+        0.0014 + particleUniforms.uHoldCharge.value * 0.0028 + particleUniforms.uShockStrength.value * 0.0024;
 
       post.composer.render();
       rafId = requestAnimationFrame(animate);

@@ -69,13 +69,11 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({ cursorState }) => {
         style={{
           width: cursorState.active ? 48 : 36,
           height: cursorState.active ? 48 : 36,
-          border: `1px solid ${cursorState.accent || 'rgba(126, 246, 255, 0.55)'}`,
+          border: `1px solid ${cursorState.accent || 'rgba(148, 163, 184, 0.38)'}`,
           background: cursorState.active
-            ? 'radial-gradient(circle, rgba(76,242,255,0.12) 0%, rgba(168,85,247,0.04) 100%)'
-            : 'rgba(255,255,255,0.015)',
-          boxShadow: cursorState.active
-            ? `0 0 20px ${cursorState.accent || 'rgba(76, 242, 255, 0.3)'}`
-            : 'none',
+            ? 'radial-gradient(circle, rgba(76,242,255,0.07) 0%, rgba(168,85,247,0.02) 100%)'
+            : 'rgba(255,255,255,0.01)',
+          boxShadow: 'none',
         }}
       >
         {cursorState.label && (
@@ -91,7 +89,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({ cursorState }) => {
       {/* Inner Precision Core */}
       <div
         ref={dotRef}
-        className="fixed left-0 top-0 h-2 w-2 rounded-full bg-white mix-blend-screen shadow-[0_0_12px_#4cf2ff]"
+        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-white/90"
       />
     </div>
   );

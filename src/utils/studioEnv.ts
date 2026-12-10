@@ -17,11 +17,11 @@ export function createLuxuryStudioEnv(renderer: THREE.WebGLRenderer): THREE.Text
   envScene.background = new THREE.Color('#04050a');
 
   const panels: Array<{ pos: [number, number, number]; scale: [number, number, number]; color: string; intensity: number }> = [
-    { pos: [0, 14, 0], scale: [18, 0.4, 10], color: '#ffffff', intensity: 5.5 },
-    { pos: [-14, 5, 8], scale: [0.5, 10, 14], color: '#4cf2ff', intensity: 6.0 },
-    { pos: [14, 4, -6], scale: [0.5, 10, 14], color: '#f43f8e', intensity: 5.5 },
-    { pos: [0, -10, 10], scale: [16, 0.5, 8], color: '#9d5cff', intensity: 4.5 },
-    { pos: [8, 9, 12], scale: [6, 4, 0.5], color: '#fef08a', intensity: 4.0 },
+    { pos: [0, 14, 0], scale: [18, 0.4, 10], color: '#e2e8f0', intensity: 1.9 },
+    { pos: [-14, 5, 8], scale: [0.5, 10, 14], color: '#4cf2ff', intensity: 2.2 },
+    { pos: [14, 4, -6], scale: [0.5, 10, 14], color: '#f43f8e', intensity: 2.0 },
+    { pos: [0, -10, 10], scale: [16, 0.5, 8], color: '#9d5cff', intensity: 1.8 },
+    { pos: [8, 9, 12], scale: [6, 4, 0.5], color: '#fef08a', intensity: 1.5 },
   ];
 
   const geometries: THREE.BufferGeometry[] = [];
@@ -41,7 +41,7 @@ export function createLuxuryStudioEnv(renderer: THREE.WebGLRenderer): THREE.Text
     materials.push(mat);
   }
 
-  const rt = pmrem.fromScene(envScene, 0.035);
+  const rt = pmrem.fromScene(envScene, 0.065);
   geometries.forEach((g) => g.dispose());
   materials.forEach((m) => m.dispose());
   pmrem.dispose();
@@ -115,9 +115,9 @@ export function createLuxuryPostStack(
 
   const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(w, h),
-    options?.bloomStrength ?? 0.85,
-    options?.bloomRadius ?? 0.55,
-    options?.bloomThreshold ?? 0.2
+    options?.bloomStrength ?? 0.34,
+    options?.bloomRadius ?? 0.45,
+    options?.bloomThreshold ?? 0.58
   );
   composer.addPass(bloomPass);
 

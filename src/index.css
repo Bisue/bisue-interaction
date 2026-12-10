@@ -63,17 +63,17 @@ body,
 .text-iridescent {
   background: linear-gradient(
     110deg,
-    #ffffff 0%,
-    #7ef6ff 24%,
-    #c084fc 50%,
-    #fb7185 76%,
-    #fef08a 100%
+    #f1f5f9 0%,
+    #8be8f5 28%,
+    #c4a1ff 55%,
+    #f59ab5 82%,
+    #f1f5f9 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: iridescentShift 7s linear infinite;
+  animation: iridescentShift 18s ease-in-out infinite;
 }
 
 .border-iridescent {
@@ -88,10 +88,10 @@ body,
   padding: 1px;
   background: linear-gradient(
     125deg,
-    rgba(76, 242, 255, 0.65),
-    rgba(168, 85, 247, 0.5),
-    rgba(244, 63, 142, 0.6),
-    rgba(255, 255, 255, 0.12)
+    rgba(76, 242, 255, 0.32),
+    rgba(168, 85, 247, 0.26),
+    rgba(244, 63, 142, 0.28),
+    rgba(255, 255, 255, 0.08)
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
